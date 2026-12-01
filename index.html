@@ -137,6 +137,9 @@
           [dir="rtl"] * {
             letter-spacing: 0 !important;
           }
+          [dir="rtl"] [data-m="herotitle"] {
+            line-height: 1.4 !important;
+          }
           [dir="rtl"] [data-flip] {
             transform: scaleX(-1);
           }
@@ -520,9 +523,6 @@
                           margin-bottom: 36px;
                         "
                       >
-                        <div
-                          style="width: 28px; height: 1px; background: #d4b370"
-                        ></div>
                         <span
                           style="
                             font-size: 14px;
@@ -538,6 +538,7 @@
                         >
                       </div>
                       <h1
+                        data-m="herotitle"
                         style="
                           font-family:
                             &quot;DM Sans&quot;,
@@ -977,7 +978,7 @@
                     <sc-for
                       list="{{ homeServices }}"
                       as="sv"
-                      hint-placeholder-count="10"
+                      hint-placeholder-count="5"
                     >
                       <div
                         onMouseEnter="{{ sv.enter }}"
@@ -2146,7 +2147,7 @@
                   <sc-for
                     list="{{ serviceItems }}"
                     as="sv"
-                    hint-placeholder-count="10"
+                    hint-placeholder-count="5"
                   >
                     <div style="background: #ffffff; overflow: hidden">
                       <button
@@ -4497,7 +4498,7 @@
         { name: "B.Tech", src: "assets/partners/btech.png", h: 72 },
         { name: "Fawry", src: "assets/partners/fawry.png", h: 50 },
         { name: "Souhoola", src: "assets/partners/souhoola.png", h: 32 },
-        { name: "EG Bank", src: "assets/partners/egbank.png", h: 80 },
+        { name: "CIB", src: "assets/partners/CIB.png", h: 32 },
         { name: "FAB Misr", src: "assets/partners/fabmisr.png", h: 60 }
       ];
 
@@ -4561,7 +4562,7 @@
           whyP: "SAZ Group proves its expertise through reliable operations management, professional field execution, and transparent client reporting.",
           why: [
             { label: "Nationwide Field Network", detail: "Trained agents operating across all 27 governorates." },
-            { label: "Structured Processes", detail: "Defined protocols at every stage — intake, execution, reporting." },
+            { label: "Structured Processes", detail: "Defined protocols at every stage intake, execution, reporting." },
             { label: "Distinctive Technology Support", detail: "Case management platform with live tracking and dashboards." },
             { label: "Data Security", detail: "Secure, tightly controlled technology system." },
             { label: "Governance Framework", detail: "Internal compliance aligned with CBE and FRA regulations." },
@@ -4587,12 +4588,12 @@
           missionLabel: "Our Mission",
           mission: "To deliver reliable, structured, and secure services that enable financial institutions and corporate organizations to achieve measurable collection and field execution outcomes.",
           visionLabel: "Our Vision",
-          vision: "To become Egypt's most trusted partner for banks, financial institutions, and corporate organizations — recognized for professionalism, governance, and consistent performance.",
+          vision: "To become Egypt's most trusted partner for banks, financial institutions, and corporate organizations recognized for professionalism, governance, and consistent performance.",
           valuesKicker: "Our Values", valuesA: "The Principles That", valuesB: "Guide Every Engagement",
           values: [
             { num: "01", name: "Integrity", desc: "We operate transparently, act within legal boundaries, and never compromise client trust." },
             { num: "02", name: "Professionalism", desc: "Every interaction, whether with clients or customers, reflects SAZ Group's standards." },
-            { num: "03", name: "Accountability", desc: "We own our results — good or bad — and report them accurately." },
+            { num: "03", name: "Accountability", desc: "We own our results good or bad and report them accurately." },
             { num: "04", name: "Confidentiality", desc: "Client data, portfolio information, and operational details are held to the highest confidentiality standards." },
             { num: "05", name: "Efficiency", desc: "Process design eliminates waste. Every step in our workflow exists for a reason." },
             { num: "06", name: "Client Care", desc: "We measure our success by our clients' collection performance." },
@@ -4610,7 +4611,7 @@
           svcPageP: "Specialized services supporting institutions.",
           valueLabel: "Business Value", includedLabel: "What's Included",
           processA: "Every Service Backed by", processB: "Defined Process",
-          processP: "SAZ Group does not operate on ad-hoc methods. Each service line has documented workflows, trained specialists, and performance metrics — giving clients full visibility into how their portfolios are handled.",
+          processP: "SAZ Group does not operate on ad-hoc methods. Each service line has documented workflows, trained specialists, and performance metrics giving clients full visibility into how their portfolios are handled.",
           svcStats: [{ val: "5", label: "Service Lines" }, { val: "27", label: "Governorates" }, { val: "7", label: "Branch Offices" }, { val: "24h", label: "Response Window" }],
           services: [
             { num: "01", name: "Skip Tracing", category: "Investigation", short: "Locating delinquent debtors and restoring contact through verified, up-to-date data.", desc: "Locating delinquent debtors and restoring contact by updating and verifying addresses and contact details through multiple reliable sources.", value: "Accurate, up-to-date data that reopens files stalled by unreachable debtors.", detail: ["Address and contact details update", "Employment and residence verification", "Identification of known debtor assets", "Documented tracing reports"] },
@@ -4632,7 +4633,7 @@
           cTileAh: "Professional Development", cTileAb: "Structured training programs and defined career paths across all operational roles.",
           cTileBh: "Operational Exposure", cTileBb: "Direct experience across financial services, field operations, and corporate management.",
           cTileCh: "Teamwork & Culture", cTileCb: "A professional environment where performance is recognized and rewarded.",
-          cTileDh: "Growth Opportunities", cTileDb: "SAZ Group promotes from within — strong performers advance.",
+          cTileDh: "Growth Opportunities", cTileDb: "SAZ Group promotes from within strong performers advance.",
           areasKicker: "Career Areas", areasA: "Where Could You Work", areasB: "at ", areasC: "SAZ Group?",
           areas: [
             { area: "Collection Operations", desc: "Phone-based and digital collection roles supporting early and mid-stage collection portfolios.", icon: "◈" },
@@ -4670,12 +4671,12 @@
           formTitle: "Submit an Inquiry",
           fName: "Full Name", fCompany: "Company", fEmail: "Email", fPhone: "Phone", fSubject: "Subject", fMessage: "Message",
           pName: "Your full name", pCompany: "Your organization", pSubject: "Select a topic", pMessage: "Describe your inquiry or portfolio requirements...",
-          subjects: ["Skip Tracing", "Mortgage Portfolio Management", "Debt Collection", "Field Investigation", "Judgment Enforcement", "Partnership Inquiry", "Other"],
+          subjects: ["Skip Tracing", "Mortgage Portfolio Management", "Debt Collection", "Field Investigation", "Litigation & Legal Recovery", "Partnership Inquiry", "Other"],
           submit: "Submit Inquiry",
           sentTitle: "Inquiry Received", sentP: "Our team will respond within one business day. Thank you for your interest in SAZ Group.",
           footerAbout: "Professional support solutions for banks and financial institutions.",
           fCompanyTitle: "Company", fServicesTitle: "Services", fLocationsTitle: "Locations", fContactTitle: "Contact",
-          copyright: "© 2026 SAZ Group S.A.E. — Cairo, Egypt. All rights reserved.",
+          copyright: "© 2026 SAZ Group S.A.E. Cairo, Egypt. All rights reserved.",
           legalForm: "Egyptian Joint-Stock Company"
         },
         ar: {
@@ -4824,12 +4825,12 @@
           formTitle: "أرسل استفسارك",
           fName: "الاسم الكامل", fCompany: "الشركة", fEmail: "البريد الإلكتروني", fPhone: "الهاتف", fSubject: "الموضوع", fMessage: "الرسالة",
           pName: "اسمك الكامل", pCompany: "اسم مؤسستك", pSubject: "اختر الموضوع", pMessage: "اكتب استفسارك أو متطلبات محفظتك...",
-          subjects: ["تتبّع المدينين", "إدارة المحافظ العقارية", "تحصيل الديون", "التحريات الميدانية", "تنفيذ الأحكام", "طلب شراكة", "أخرى"],
+          subjects: ["تتبّع المدينين", "إدارة المحافظ العقارية", "تحصيل الديون", "التحريات الميدانية", "خدمات التقاضي", "طلب شراكة", "أخرى"],
           submit: "إرسال الاستفسار",
           sentTitle: "تم استلام استفسارك", sentP: "سيرد فريقنا خلال يوم عمل واحد. شكراً لاهتمامك بإس إيه زد جروب.",
           footerAbout: "حلول دعم احترافية للبنوك والمؤسسات المالية.",
           fCompanyTitle: "الشركة", fServicesTitle: "الخدمات", fLocationsTitle: "الفروع", fContactTitle: "التواصل",
-          copyright: "© ٢٠٢٦ إس إيه زد جروب ش.م.م — القاهرة، مصر. جميع الحقوق محفوظة.",
+          copyright: "© ٢٠٢٦ إس إيه زد جروب ش.م.م القاهرة، مصر. جميع الحقوق محفوظة.",
           legalForm: "شركة مساهمة مصرية"
         }
       };
