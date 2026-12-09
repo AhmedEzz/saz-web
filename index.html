@@ -140,6 +140,96 @@
           [dir="rtl"] [data-m="herotitle"] {
             line-height: 1.4 !important;
           }
+          .music-btn {
+            position: fixed;
+            bottom: 24px;
+            inset-inline-end: 24px;
+            z-index: 1100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 48px;
+            padding: 0 20px 0 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 179, 112, 0.5);
+            background: rgba(8, 14, 22, 0.88);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+              background 0.2s,
+              color 0.2s,
+              transform 0.2s;
+          }
+          [dir="rtl"] .music-btn {
+            padding: 0 18px 0 20px;
+          }
+          .music-btn:hover {
+            background: #d4b370;
+            color: #080e16;
+            transform: translateY(-2px);
+          }
+          .music-btn:focus-visible {
+            outline: 2px solid #e8cf96;
+            outline-offset: 3px;
+          }
+          .music-icon {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 2px;
+            width: 18px;
+            height: 16px;
+            color: #d4b370;
+          }
+          .music-btn:hover .music-icon {
+            color: #080e16;
+          }
+          .music-icon i {
+            width: 3px;
+            height: 100%;
+            background: currentColor;
+            transform-origin: bottom;
+            animation: musicBar 0.9s ease-in-out infinite alternate;
+          }
+          .music-icon i:nth-child(2) {
+            animation-delay: -0.6s;
+          }
+          .music-icon i:nth-child(3) {
+            animation-delay: -0.3s;
+          }
+          .music-icon i:nth-child(4) {
+            animation-delay: -0.75s;
+          }
+          @keyframes musicBar {
+            from {
+              transform: scaleY(0.25);
+            }
+            to {
+              transform: scaleY(1);
+            }
+          }
+          @media (max-width: 600px) {
+            .music-btn {
+              bottom: 16px;
+              inset-inline-end: 16px;
+              width: 48px;
+              padding: 0 !important;
+              justify-content: center;
+            }
+            .music-label {
+              display: none;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .music-icon i {
+              animation: none;
+              transform: scaleY(0.7);
+            }
+          }
           [dir="rtl"] [data-flip] {
             transform: scaleX(-1);
           }
@@ -3848,7 +3938,7 @@
                               "
                               >{{ t.fName }} *</span
                             ><input
-                              required
+                              required="{{ yes }}"
                               name="name"
                               placeholder="{{ t.pName }}"
                               style="
@@ -3876,7 +3966,7 @@
                               "
                               >{{ t.fCompany }} *</span
                             ><input
-                              required
+                              required="{{ yes }}"
                               name="company"
                               placeholder="{{ t.pCompany }}"
                               style="
@@ -3915,7 +4005,7 @@
                               >{{ t.fEmail }} *</span
                             ><input
                               type="email"
-                              required
+                              required="{{ yes }}"
                               name="email"
                               placeholder="you@company.com"
                               style="
@@ -4311,11 +4401,44 @@
             </div>
           </div>
         </footer>
+
+        <button
+          type="button"
+          class="music-btn"
+          onClick="{{ toggleMusic }}"
+          aria-label="{{ musicLabel }}"
+          title="{{ musicLabel }}"
+        >
+          <sc-if value="{{ musicOn }}" hint-placeholder-val="{{ false }}">
+            <span class="music-icon" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+          </sc-if>
+          <sc-if value="{{ musicOff }}" hint-placeholder-val="{{ true }}">
+            <span
+              class="music-icon"
+              aria-hidden="true"
+              style="align-items: center"
+            >
+              <svg
+                width="14"
+                height="16"
+                viewBox="0 0 14 16"
+                fill="currentColor"
+              >
+                <path
+                  d="M1 1.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 1 1.5z"
+                ></path>
+              </svg>
+            </span>
+          </sc-if>
+          <span class="music-label">{{ musicLabel }}</span>
+        </button>
       </div>
     </x-dc>
     <script type="text/x-dc" data-dc-script>
       class Component extends DCLogic {
-        state = { page: 'home', lang: 'en', menu: false, scrolled: false, hoverSvc: null, openSvc: 0, branch: 0, sent: false, sending: false, error: false };
+        state = { page: 'home', lang: 'en', menu: false, scrolled: false, hoverSvc: null, openSvc: 0, branch: 0, sent: false, sending: false, error: false, musicOn: false };
 
         componentDidMount() {
           this._onScroll = () => {
@@ -4324,9 +4447,50 @@
           };
           window.addEventListener('scroll', this._onScroll, { passive: true });
           this._onScroll();
+          this.initMusic();
+        }
+
+        initMusic() {
+          const audio = new Audio(MUSIC_SRC);
+          audio.loop = true;
+          audio.volume = 0.30;
+          audio.addEventListener('play', () => this.setState({ musicOn: true }));
+          audio.addEventListener('pause', () => this.setState({ musicOn: false }));
+          this._audio = audio;
+
+          // Respect a visitor who paused the music on an earlier visit.
+          if (readMusicPref() === 'off') return;
+
+          // Browsers block sound until the visitor interacts with the page,
+          // so try now and otherwise start on the first click, tap or key press.
+          this._startMusic = (e) => {
+            if (e && e.target.closest && e.target.closest('.music-btn')) return;
+            audio.play().then(() => this.stopWaitingForMusic()).catch(() => {});
+          };
+          ['click', 'touchend', 'keydown'].forEach(n => document.addEventListener(n, this._startMusic, true));
+          this._startMusic();
+        }
+
+        stopWaitingForMusic() {
+          ['click', 'touchend', 'keydown'].forEach(n => document.removeEventListener(n, this._startMusic, true));
+        }
+
+        toggleMusic() {
+          const audio = this._audio;
+          if (!audio) return;
+          this.stopWaitingForMusic();
+          if (audio.paused) {
+            saveMusicPref('on');
+            audio.play().catch(() => {});
+          } else {
+            saveMusicPref('off');
+            audio.pause();
+          }
         }
 
         componentWillUnmount() {
+          this.stopWaitingForMusic();
+          if (this._audio) this._audio.pause();
           window.removeEventListener('scroll', this._onScroll);
           this.destroyMap();
         }
@@ -4358,6 +4522,7 @@
             if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'send failed');
             this.setState({ sending: false, sent: true });
           } catch (err) {
+            console.error('Contact form could not be sent:', err);
             this.setState({ sending: false, error: true });
           }
         }
@@ -4504,9 +4669,13 @@
             mapRef: this.mapRef,
             showAll: () => this.showAll(),
             sent, notSent: !sent,
+            yes: true,
             hasError: this.state.error,
             submitLabel: this.state.sending ? t.sending : t.submit,
-            onSubmit: (e) => this.submitInquiry(e)
+            onSubmit: (e) => this.submitInquiry(e),
+            musicOn: this.state.musicOn, musicOff: !this.state.musicOn,
+            musicLabel: this.state.musicOn ? t.musicPause : t.musicPlay,
+            toggleMusic: () => this.toggleMusic()
           };
         }
       }
@@ -4515,6 +4684,11 @@
       // To use your own PHP script or another service later, change only this URL.
       const CONTACT_EMAIL = 'info@sazcollections.com';
       const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/' + CONTACT_EMAIL;
+
+      // Background music. The visitor's pause choice is remembered in the browser.
+      const MUSIC_SRC = 'assets/epic-background-music.m4a';
+      const readMusicPref = () => { try { return localStorage.getItem('sazMusic'); } catch (e) { return null; } };
+      const saveMusicPref = v => { try { localStorage.setItem('sazMusic', v); } catch (e) {} };
 
       const toLatin = s => s.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
       const toArabic = s => s.replace(/[0-9]/g, d => String.fromCharCode(1632 + +d));
@@ -4565,7 +4739,11 @@
         { name: "Fawry", src: "assets/partners/fawry.png", h: 50 },
         { name: "Souhoola", src: "assets/partners/souhoola.png", h: 32 },
         { name: "CIB", src: "assets/partners/CIB.png", h: 32 },
-        { name: "FAB Misr", src: "assets/partners/fabmisr.png", h: 60 }
+        { name: "FAB Misr", src: "assets/partners/fabmisr.png", h: 60 },
+        { name: "Aman", src: "assets/partners/aman.png", h: 150 },
+        { name: "Valu", src: "assets/partners/valu.png", h: 150 },
+        { name: "Premium", src: "assets/partners/premium.png", h: 150 },
+        { name: "O2", src: "assets/partners/o2.png", h: 150 },
       ];
 
       const NAV = ['home', 'about', 'services', 'careers', 'branches', 'contact'];
@@ -4739,6 +4917,7 @@
           pName: "Your full name", pCompany: "Your organization", pSubject: "Select a topic", pMessage: "Describe your inquiry or portfolio requirements...",
           subjects: ["Skip Tracing", "Mortgage Portfolio Management", "Debt Collection", "Field Investigation", "Litigation & Legal Recovery", "Partnership Inquiry", "Other"],
           submit: "Submit Inquiry",
+          musicPause: "Pause music", musicPlay: "Play music",
           sending: "Sending...",
           sendError: "Sorry, your inquiry could not be sent. Please try again in a few minutes, or call us on 01037356669.",
           sentTitle: "Inquiry Received", sentP: "Our team will respond within one business day. Thank you for your interest in SAZ Group.",
@@ -4895,6 +5074,7 @@
           pName: "اسمك الكامل", pCompany: "اسم مؤسستك", pSubject: "اختر الموضوع", pMessage: "اكتب استفسارك أو متطلبات محفظتك...",
           subjects: ["تتبّع المدينين", "إدارة المحافظ العقارية", "تحصيل الديون", "التحريات الميدانية", "خدمات التقاضي", "طلب شراكة", "أخرى"],
           submit: "إرسال الاستفسار",
+          musicPause: "إيقاف الموسيقى", musicPlay: "تشغيل الموسيقى",
           sending: "جارٍ الإرسال...",
           sendError: "عذراً، تعذّر إرسال استفسارك. يرجى المحاولة مرة أخرى بعد قليل أو الاتصال بنا على 01037356669.",
           sentTitle: "تم استلام استفسارك", sentP: "سيرد فريقنا خلال يوم عمل واحد. شكراً لاهتمامك بإس إيه زد جروب.",
